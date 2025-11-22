@@ -1,0 +1,108 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Futuristic dark space theme */
+    --background: 230 35% 7%;
+    --foreground: 210 40% 98%;
+
+    --card: 229 30% 10%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 229 30% 10%;
+    --popover-foreground: 210 40% 98%;
+
+    /* Neon cyan primary */
+    --primary: 190 100% 50%;
+    --primary-foreground: 230 35% 7%;
+
+    /* Electric purple secondary */
+    --secondary: 270 70% 60%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 229 20% 20%;
+    --muted-foreground: 215 20% 65%;
+
+    /* Hot pink accent */
+    --accent: 330 80% 55%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 229 30% 18%;
+    --input: 229 30% 18%;
+    --ring: 190 100% 50%;
+
+    --radius: 1rem;
+
+    /* Glassmorphic elements */
+    --glass-bg: 229 30% 10% / 0.7;
+    --glass-border: 210 40% 80% / 0.1;
+    
+    /* Gradient tokens */
+    --gradient-primary: linear-gradient(135deg, hsl(190 100% 50%), hsl(270 70% 60%));
+    --gradient-accent: linear-gradient(135deg, hsl(270 70% 60%), hsl(330 80% 55%));
+    --gradient-radial: radial-gradient(circle at top, hsl(190 100% 50% / 0.15), transparent 50%);
+    
+    /* Glow effects */
+    --glow-primary: 0 0 20px hsl(190 100% 50% / 0.5);
+    --glow-secondary: 0 0 20px hsl(270 70% 60% / 0.5);
+    --glow-accent: 0 0 20px hsl(330 80% 55% / 0.5);
+
+    --sidebar-background: 229 30% 10%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 190 100% 50%;
+    --sidebar-primary-foreground: 230 35% 7%;
+    --sidebar-accent: 229 20% 20%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 229 30% 18%;
+    --sidebar-ring: 190 100% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background-image: var(--gradient-radial);
+    background-attachment: fixed;
+  }
+}
+
+@layer utilities {
+  .glass {
+    background: hsl(var(--glass-bg));
+    backdrop-filter: blur(12px);
+    border: 1px solid hsl(var(--glass-border));
+  }
+  
+  .glow-primary {
+    box-shadow: var(--glow-primary);
+  }
+  
+  .glow-secondary {
+    box-shadow: var(--glow-secondary);
+  }
+  
+  .glow-accent {
+    box-shadow: var(--glow-accent);
+  }
+  
+  .gradient-text {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
